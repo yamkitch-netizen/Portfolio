@@ -28,31 +28,40 @@ const GalleryPage = () => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
 
-  useEffect(() => {
-    let cancelled = false;
-    const fetchGallery = async () => {
-      setLoading(true);
-      setError("");
-      try {
-        const res = await fetch(`${API_BASE}/api/gallery`);
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Failed to load gallery");
-        if (!cancelled) {
-          setItems(data.items || []);
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setError(err.message || "Unable to load gallery right now.");
-        }
-      } finally {
-        if (!cancelled) setLoading(false);
+  const fetchGallery = useCallback(async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const res = await fetch(`${API_BASE}/api/gallery`);
+      const contentType = res.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        throw new Error(
+          "We're having trouble connecting to our kitchen gallery right now. Please try again in a moment."
+        );
       }
-    };
-    fetchGallery();
-    return () => {
-      cancelled = true;
-    };
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(
+          data.error || "Unable to load our gallery photos right now."
+        );
+      }
+      setItems(data.items || []);
+    } catch (err) {
+      const isSyntaxOrNetwork =
+        err instanceof SyntaxError || err.name === "TypeError";
+      setError(
+        isSyntaxOrNetwork
+          ? "We're having trouble connecting to our kitchen gallery right now. Please try again in a moment."
+          : err.message || "Unable to load our gallery photos right now."
+      );
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    fetchGallery();
+  }, [fetchGallery]);
 
   const filteredItems =
     activeCategory === "All"
@@ -140,8 +149,15 @@ const GalleryPage = () => {
           ) : error ? (
             <div className="gallery-empty">
               <FaImages className="gallery-empty-icon" />
-              <h3>Could not load gallery</h3>
+              <h3>Gallery is temporarily unavailable</h3>
               <p>{error}</p>
+              <button
+                type="button"
+                className="gallery-retry-btn"
+                onClick={fetchGallery}
+              >
+                Try Again
+              </button>
             </div>
           ) : filteredItems.length === 0 ? (
             <div className="gallery-empty">

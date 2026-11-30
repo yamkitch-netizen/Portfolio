@@ -281,6 +281,22 @@
   margin-bottom: 6px;
 }
 
+.gallery-retry-btn {
+  margin-top: 18px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e0ac1f, #c48e0e);
+  color: #0d0d0d;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.gallery-retry-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
 /* Lightbox */
 .gallery-lightbox {
   position: fixed;

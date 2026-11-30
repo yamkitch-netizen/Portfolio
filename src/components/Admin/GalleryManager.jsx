@@ -42,6 +42,11 @@ const GalleryManager = ({ apiBase = "", showToast }) => {
     setLoading(true);
     try {
       const res = await fetch(`${apiBase}/api/gallery?all=true`);
+      const contentType = res.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        showToast?.("Backend server is unreachable. Please start the API server.");
+        return;
+      }
       const data = await res.json();
       if (res.ok) {
         const list = data.items || [];
