@@ -146,7 +146,8 @@
 
 .admin-tabs {
   display: flex;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 5px;
   background: #0d0d0d;
   padding: 5px;
   border-radius: 10px;
@@ -156,14 +157,16 @@
 .admin-tabs button {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 16px;
+  gap: 7px;
+  padding: 8px 13px;
   border: none;
   border-radius: 8px;
   background: transparent;
   color: #aaa;
   cursor: pointer;
+  font-size: 0.84rem;
   font-weight: 600;
+  white-space: nowrap;
   transition: all 0.2s ease;
 }
 
