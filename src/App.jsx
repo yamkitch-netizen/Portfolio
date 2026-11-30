@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import Home from "./pages/Home";
 import CorporatePage from "./pages/CorporatePage";
 import AboutPage from "./pages/AboutPage";
+import GalleryPage from "./pages/GalleryPage";
 import AdminPage from "./pages/AdminPage";
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
@@ -34,6 +35,7 @@ function App() {
     window.location.pathname === "/admin" || window.location.pathname === "/admin/";
   const isCorporate = currentPath === "#/corporate" || currentPath === "#corporate";
   const isAbout = currentPath === "#/about" || currentPath === "#about";
+  const isGallery = currentPath === "#/gallery" || currentPath === "#gallery";
 
   if (isAdmin) {
     return <AdminPage />;
@@ -46,6 +48,8 @@ function App() {
         <CorporatePage />
       ) : isAbout ? (
         <AboutPage />
+      ) : isGallery ? (
+        <GalleryPage />
       ) : (
         <Home openModal={openModal} />
       )}

@@ -54,7 +54,7 @@ const Footer = () => {
               <a href="#">Home</a>
               <a href="#">Services</a>
               <a href="#">Corporate Programs</a>
-              <a href="#">Our Gallery</a>
+              <a href="#/gallery">Our Gallery</a>
               <a href="#">About YAMKITCH</a>
               <a href="#">Contact Us</a>
             </div>

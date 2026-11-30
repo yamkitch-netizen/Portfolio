@@ -13,8 +13,10 @@ import {
   FaArrowLeft,
   FaChevronDown,
   FaFileInvoice,
+  FaImages,
 } from "react-icons/fa";
 import QuotationBuilder from "../components/Admin/QuotationBuilder";
+import GalleryManager from "../components/Admin/GalleryManager";
 import "./AdminPage.css";
 
 const API_BASE = import.meta.env.VITE_API_URL || "";
@@ -432,6 +434,12 @@ const AdminPage = () => {
                 onClick={() => setActiveTab("quotation")}
               >
                 <FaFileInvoice /> Quotation
+              </button>
+              <button
+                className={activeTab === "gallery" ? "active" : ""}
+                onClick={() => setActiveTab("gallery")}
+              >
+                <FaImages /> Gallery
               </button>
             </div>
             <a href="/" className="admin-back-btn">
@@ -1057,6 +1065,12 @@ const AdminPage = () => {
                 </table>
               )}
             </div>
+          </div>
+        )}
+        {/* GALLERY TAB */}
+        {activeTab === "gallery" && (
+          <div className="admin-section">
+            <GalleryManager apiBase={API_BASE} showToast={showToast} />
           </div>
         )}
       </div>

@@ -11,7 +11,8 @@ const Navbar = ({ currentPath }) => {
 
   const isCorporateActive = currentPath === "#/corporate" || currentPath === "#corporate";
   const isAboutActive = currentPath === "#/about" || currentPath === "#about";
-  const isHomeActive = !isCorporateActive && !isAboutActive;
+  const isGalleryActive = currentPath === "#/gallery" || currentPath === "#gallery";
+  const isHomeActive = !isCorporateActive && !isAboutActive && !isGalleryActive;
 
   return (
     <header className="navbar">
@@ -70,10 +71,19 @@ const Navbar = ({ currentPath }) => {
             <li>
               <a 
                 href="#/about" 
-                className={currentPath === "#/about" || currentPath === "#about" ? "active-link" : ""}
+                className={isAboutActive ? "active-link" : ""}
                 onClick={() => setIsOpen(false)}
               >
                 About
+              </a>
+            </li>
+            <li>
+              <a 
+                href="#/gallery" 
+                className={isGalleryActive ? "active-link" : ""}
+                onClick={() => setIsOpen(false)}
+              >
+                Gallery
               </a>
             </li>
             <li>
