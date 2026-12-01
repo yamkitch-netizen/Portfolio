@@ -5,7 +5,6 @@ import WaysToBring from "../components/WaysToBring/WaysToBring";
 import TripuraVideo from "../components/TripuraVideo/TripuraVideo";
 import OfferStory from "../components/OfferStory/OfferStory";
 import GoogleReview from "../components/GoogleReview/GoogleReview";
-import ReviewsSection from "../components/Reviews/ReviewsSection";
 import Enquiry from "../components/Enquiry/Enquiry";
 
 const Home = ({ openModal }) => {
@@ -17,7 +16,6 @@ const Home = ({ openModal }) => {
       <WaysToBring openModal={openModal} />
       <TripuraVideo />
       
-      <ReviewsSection />
       <GoogleReview />
       <Enquiry />
     </>

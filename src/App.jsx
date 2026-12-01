@@ -3,6 +3,7 @@ import Home from "./pages/Home";
 import CorporatePage from "./pages/CorporatePage";
 import AboutPage from "./pages/AboutPage";
 import GalleryPage from "./pages/GalleryPage";
+import HappyFacesPage from "./pages/HappyFacesPage";
 import AdminPage from "./pages/AdminPage";
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
@@ -36,6 +37,7 @@ function App() {
   const isCorporate = currentPath === "#/corporate" || currentPath === "#corporate";
   const isAbout = currentPath === "#/about" || currentPath === "#about";
   const isGallery = currentPath === "#/gallery" || currentPath === "#gallery";
+  const isHappyFaces = currentPath === "#/happy-faces" || currentPath === "#happy-faces";
 
   if (isAdmin) {
     return <AdminPage />;
@@ -50,6 +52,8 @@ function App() {
         <AboutPage />
       ) : isGallery ? (
         <GalleryPage />
+      ) : isHappyFaces ? (
+        <HappyFacesPage />
       ) : (
         <Home openModal={openModal} />
       )}
